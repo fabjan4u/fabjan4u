@@ -19,7 +19,7 @@
 
 ## 👨‍🏫 About Me & My Work
 
-I am an ICT educator and teacher-researcher (*docent-onderzoeker*) at **CIV Smart Technology** and **mboRijnland**, based at the **Dutch Innovation Park** in Zoetermeer. 
+I am an ICT educator and teacher-researcher (*docent-onderzoeker*) at **CIV Smart Technology** and **mboRijnland**, based at Leiden and the **Dutch Innovation Park** in Zoetermeer. 
 
 My journey into technology wasn't traditional: starting as an automotive technician, working in defense, and moving through system and application management before discovering my true passion in education. This hands-on, practical background shapes how I teach and build: **no theoretical fluff, but real hardware, real networks, and real security challenges.**
 
