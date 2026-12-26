@@ -72,13 +72,13 @@ Today, I focus on bridging the gap between vocational education (MBO), applied s
 > - Provides an accessible entry point for students to master Operational Technology security.
 
 ### 🕵️‍♂️ [Anonymous WebRTC P2P Chat](https://github.com/fabjan4u/anonieme-chat)
-> **A hardened, anonymous, zero-application-log Peer-to-Peer chat application.**
-> Built with WebRTC, React, and Node.js. Upgraded with ephemeral key exchange and transport-layer hardening:
-> - **Ephemeral ECDH (P-256) + HKDF Signaling:** Uses the Web Crypto API (per-room salted PBKDF2 + ECDH P-256 + AES-GCM) to encrypt signaling and hide room IDs before leaving the browser.
-> - **Strict IP-Leak Prevention:** Public STUN servers are stripped out; WebRTC is forced into `relay` mode with configurable self-hosted `coturn` HMAC credentials (`/turn-config`).
-> - **DTLS-Fingerprint SAS Verification:** Short Authentication Strings computed from both peers' actual WebRTC DTLS certificates allow users to detect active MITM attacks.
-> - **WebSocket & Room Hardening:** Per-socket token-bucket rate limiting, 64 KB payload caps, strict 2-peer room cap, and zero application logging.
-> - **Live Demo:** Test the live application at [anonieme-chat.onrender.com](https://anonieme-chat.onrender.com)
+> **A hardened, anonymous, zero-log Peer-to-Peer chat application.**
+> Built with WebRTC, React, and Node.js, self-hosted with `coturn` and Caddy. Upgraded to v3 security:
+> - **Per-Message HKDF Symmetric Ratchet:** Every DataChannel message uses a one-time AES-GCM 256-bit key with replay protection, layered on top of WebRTC DTLS-SRTP.
+> - **Ephemeral ECDH (P-256) + 310k PBKDF2:** Encrypts signaling and hashes room IDs before leaving the browser, with a built-in WebCrypto credential generator.
+> - **Self-Hosted `coturn` (Relay-Only) & Strict CSP:** Strips STUN to prevent IP leaks, uses short-lived HMAC TURN credentials with anti-SSRF rules, and runs behind Caddy with `script-src 'self'` and zero access logs.
+> - **DTLS-Fingerprint SAS Verification:** Short Authentication Strings computed from both peers' actual WebRTC DTLS certificates detect active MITM attacks.
+> - **Live Demo:** Test the live application at [chat.cras-cloud.duckdns.org](https://chat.cras-cloud.duckdns.org)
 
 ### 🛑 [Vergeet Mij! (AVG/GDPR)](https://github.com/fabjan4u/vergeet-mij)
 > **100% Client-side GDPR / AVG data deletion, access, and objection request generator.**
