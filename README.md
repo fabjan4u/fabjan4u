@@ -72,12 +72,12 @@ Today, I focus on bridging the gap between vocational education (MBO), applied s
 > - Provides an accessible entry point for students to master Operational Technology security.
 
 ### 🕵️‍♂️ [Anonymous WebRTC P2P Chat](https://github.com/fabjan4u/anonieme-chat)
-> **A heavily secured, anonymous, and zero-log Peer-to-Peer chat application.**
-> Built with WebRTC, React, and Node.js. Recently overhauled with advanced cryptography to defeat signaling MITM attacks:
-> - **Hardened E2E Signaling:** Uses the Web Crypto API (AES-GCM + PBKDF2) to encrypt WebRTC connection data *before* it leaves the browser.
-> - **Strict IP-Leak Prevention:** Public STUN servers are stripped out; all traffic is forced through a secure TURN relay to hide local and public IP addresses.
-> - **Visual Safety Numbers:** Cryptographic session codes allow users to visually verify that their connection is safe from eavesdropping.
-> - **Zero Metadata:** No accounts, no database, and zero server logging. Completely temporary sessions.
+> **A hardened, anonymous, zero-application-log Peer-to-Peer chat application.**
+> Built with WebRTC, React, and Node.js. Upgraded with ephemeral key exchange and transport-layer hardening:
+> - **Ephemeral ECDH (P-256) + HKDF Signaling:** Uses the Web Crypto API (per-room salted PBKDF2 + ECDH P-256 + AES-GCM) to encrypt signaling and hide room IDs before leaving the browser.
+> - **Strict IP-Leak Prevention:** Public STUN servers are stripped out; WebRTC is forced into `relay` mode with configurable self-hosted `coturn` HMAC credentials (`/turn-config`).
+> - **DTLS-Fingerprint SAS Verification:** Short Authentication Strings computed from both peers' actual WebRTC DTLS certificates allow users to detect active MITM attacks.
+> - **WebSocket & Room Hardening:** Per-socket token-bucket rate limiting, 64 KB payload caps, strict 2-peer room cap, and zero application logging.
 > - **Live Demo:** Test the live application at [anonieme-chat.onrender.com](https://anonieme-chat.onrender.com)
 
 ### 🛑 [Vergeet Mij! (AVG/GDPR)](https://github.com/fabjan4u/vergeet-mij)
